@@ -31,7 +31,7 @@ export default function UserList({ refreshKey }) {
 
   const handleCloseEdit = () => {
     setEditingUser(null);
-    fetchUsers(); // Refresh list after editing
+    fetchUsers(); 
   };
 
   useEffect(() => {

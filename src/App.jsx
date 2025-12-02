@@ -26,6 +26,7 @@ export default function App() {
 
   const handleUpdateUser = async () => {
     await updateUser(editUserData.id, form);
+    setForm({ name: "", email: "", age: "" });
     loadUsers();
     setMode("list");
   };
@@ -42,15 +43,13 @@ export default function App() {
   };
 
   return (
-    <div className="page-container">   {/* ← CENTERED WRAPPER */}
-
-      {/* LIST MODE */}
+    <div className="page-container">
       {mode === "list" && (
         <>
           <div className="top-bar">
-            <input placeholder="Name" />
-            <input placeholder="Email" />
-            <input placeholder="Age" />
+            <input placeholder="Name" disabled />
+            <input placeholder="Email" disabled />
+            <input placeholder="Age" disabled />
             <button className="add-btn" onClick={() => setMode("add")}>
               Add User
             </button>
@@ -78,7 +77,6 @@ export default function App() {
         </>
       )}
 
-      {/* ADD MODE */}
       {mode === "add" && (
         <div className="form-container">
           <h1>Add User</h1>
@@ -107,7 +105,6 @@ export default function App() {
         </div>
       )}
 
-      {/* EDIT MODE */}
       {mode === "edit" && (
         <div className="form-container">
           <h1>Edit User</h1>
@@ -135,7 +132,6 @@ export default function App() {
           <button className="cancel-btn" onClick={() => setMode("list")}>Cancel</button>
         </div>
       )}
-
     </div>
   );
 }

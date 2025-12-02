@@ -12,8 +12,8 @@ export default function EditUser({ user, onClose, onUpdate }) {
     e.preventDefault();
     try {
       await updateUser(user.id, { name, email, age });
-      onUpdate(); // Refresh the list in parent
-      onClose();  // Close the edit form
+      onUpdate(); 
+      onClose(); 
     } catch (err) {
       console.error(err);
     }
