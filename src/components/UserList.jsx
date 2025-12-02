@@ -1,70 +1,56 @@
-import { useEffect, useState } from 'react';
-import { getUsers, deleteUser } from '../api';
-import EditUser from './EditUser';
-import '../App';
+import { useEffect, useState } from "react";
+import { getUsers, deleteUser } from "../api";
 
-export default function UserList({ refreshKey }) {
+export default function UserList({ onAdd, onEdit, refresh }) {
   const [users, setUsers] = useState([]);
-  const [editingUser, setEditingUser] = useState(null);
-
-  const fetchUsers = async () => {
-    try {
-      const data = await getUsers();
-      setUsers(data.data);
-    } catch (err) {
-      console.error('Error fetching users:', err);
-    }
-  };
-
-  const handleDelete = async (id) => {
-    try {
-      await deleteUser(id);
-      fetchUsers();
-    } catch (err) {
-      console.error('Error deleting user:', err);
-    }
-  };
-
-  const handleEdit = (user) => {
-    setEditingUser(user);
-  };
-
-  const handleCloseEdit = () => {
-    setEditingUser(null);
-    fetchUsers(); 
-  };
 
   useEffect(() => {
-    fetchUsers();
-  }, [refreshKey]);
+    load();
+  }, [refresh]);
+
+  const load = async () => {
+    const res = await getUsers();
+    setUsers(res.data);
+  };
 
   return (
-    <div className="user-list-container">
-      <h2>User List</h2>
+    <div>
+      <h1 className="text-2xl font-bold mb-4 text-center">User List</h1>
 
-      {users.map(u => (
-        <div key={u.id} className="user-card">
-          <div className="user-details">
-            <p><strong>ID:</strong> {u.id}</p>
-            <p><strong>Name:</strong> {u.name}</p>
-            <p><strong>Email:</strong> {u.email}</p>
-            <p><strong>Age:</strong> {u.age}</p>
-          </div>
-          <div className="user-actions">
-            <button onClick={() => handleEdit(u)}>Edit</button>
-            <button onClick={() => handleDelete(u.id)}>Delete</button>
-          </div>
-        </div>
-      ))}
+      <button
+        onClick={onAdd}
+        className="mb-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 w-full"
+      >
+        ➕ Add User
+      </button>
 
-      {/* Edit Form */}
-      {editingUser && (
-        <EditUser
-          user={editingUser}
-          onClose={handleCloseEdit}
-          onUpdate={fetchUsers}
-        />
-      )}
+      <div className="space-y-4">
+        {users.map((u) => (
+          <div key={u.id} className="p-4 bg-gray-100 rounded-lg shadow">
+            <p><b>Name:</b> {u.name}</p>
+            <p><b>Email:</b> {u.email}</p>
+            <p><b>Age:</b> {u.age}</p>
+
+            <div className="flex gap-2 mt-3">
+              {/* Edit button in Yellow */}
+              <button
+                onClick={() => onEdit(u)}
+                className="px-3 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600"
+              >
+                Edit
+              </button>
+
+              {/* Delete button in Red */}
+              <button
+                onClick={() => deleteUser(u.id).then(load)}
+                className="px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

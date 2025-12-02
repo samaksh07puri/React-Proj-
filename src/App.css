@@ -3,23 +3,34 @@ body, html {
   margin: 0;
   padding: 0;
   height: 100%;
+  width: 100%;
   background-size: cover;
   background-position: center;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;   /* ensures top spacing */
+  background-repeat: no-repeat;
+  overflow-x: hidden; /* Prevents overflow */
 }
 
-/* Main wrapper to center everything */
+
 #root {
   width: 100%;
-  max-width: 600px;  /* keeps page centered */
-  margin-top: 30px;
-
+  min-height: 100vh;   
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
+  padding: 20px;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+.safe-container {
+  width: 100%;
+  max-width: 1200px;   
+  margin: 0 auto;      
+  padding: 10px;
 }
 
 /* Top bar */
@@ -38,7 +49,7 @@ body, html {
   border: 1px solid #ccc;
 }
 
-/* Add User button */
+
 .add-btn {
   background: #4caf50;
   color: white;
@@ -53,12 +64,12 @@ body, html {
   background: #3e8e41;
 }
 
-/* Container for list of cards */
+/* Cards container */
 .cards-container {
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;   /* centers the cards */
+  max-width: 900px;
+  margin: auto;
+  padding: 10px;
 }
 
 /* User card */
@@ -66,16 +77,17 @@ body, html {
   background: rgba(0,0,0,0.6);
   color: white;
 
-  width: 90%;
-  max-width: 450px;
+  width: 100%;
+  max-width: 600px;
 
   padding: 1.2rem;
-  margin: 12px 0;
+  margin: 12px auto;
   border-radius: 10px;
 
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 /* Buttons on cards */
@@ -106,13 +118,14 @@ body, html {
 .form-container {
   background: rgba(0,0,0,0.55);
   padding: 25px;
-  width: 85%;
-  max-width: 350px;
+  width: 100%;
+  max-width: 400px;
   border-radius: 10px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   color: white;
+  margin: auto;
 }
 
 .form-container input {

@@ -1,50 +1,45 @@
-import { useState } from 'react';
-import { addUser } from '../api';
-import '../App';
+import { useState } from "react";
+import { addUser } from "../api";
 
+export default function AddUser({ onDone }) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [age, setAge] = useState("");
 
-export default function AddUser({ onAdd }) {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [age, setAge] = useState('');
-
-  const handleSubmit = async (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    try {
-      const newUser = await addUser({ name, email, age: parseInt(age) });
-      console.log('User added:', newUser);
-      setName('');
-      setEmail('');
-      setAge('');
-      onAdd();
-    } catch (err) {
-      console.error('Error adding user:', err);
-      alert('Failed to add user. Check backend connection.');
-    }
+    await addUser({ name, email, age });
+    onDone();
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input
-        value={name}
-        onChange={e => setName(e.target.value)}
-        placeholder="Name"
-        required
-      />
-      <input
-        value={email}
-        onChange={e => setEmail(e.target.value)}
-        placeholder="Email"
-        required
-      />
-      <input
-        value={age}
-        onChange={e => setAge(e.target.value)}
-        placeholder="Age"
-        type="number"
-        required
-      />
-      <button type="submit">Add User</button>
-    </form>
+    <div>
+      <h2 className="text-xl font-bold mb-4 text-center">Add User</h2>
+
+      <form onSubmit={submit} className="space-y-4">
+        <input
+          className="w-full p-2 border rounded"
+          placeholder="Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+
+        <input
+          className="w-full p-2 border rounded"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+
+        <input
+          className="w-full p-2 border rounded"
+          placeholder="Age"
+          value={age}
+          onChange={(e) => setAge(e.target.value)}
+        />
+
+        <button className="w-full p-2 bg-blue-600 text-white rounded">Save</button>
+      </form>
+    </div>
   );
 }

@@ -1,48 +1,41 @@
-import { useState, useEffect } from 'react';
-import { updateUser } from '../api';
-import '../App';
+import { useState } from "react";
+import { updateUser } from "../api";
 
+export default function EditUser({ user, onDone }) {
+  const [name, setName] = useState(user?.name || "");
+  const [email, setEmail] = useState(user?.email || "");
+  const [age, setAge] = useState(user?.age || "");
 
-export default function EditUser({ user, onClose, onUpdate }) {
-  const [name, setName] = useState(user.name);
-  const [email, setEmail] = useState(user.email);
-  const [age, setAge] = useState(user.age);
-
-  const handleSubmit = async (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    try {
-      await updateUser(user.id, { name, email, age });
-      onUpdate(); 
-      onClose(); 
-    } catch (err) {
-      console.error(err);
-    }
+    await updateUser(user.id, { name, email, age });
+    onDone();
   };
 
   return (
-    <div style={{ border: '1px solid #ccc', padding: '1rem', marginTop: '1rem' }}>
-      <h3>Edit User</h3>
-      <form onSubmit={handleSubmit}>
+    <div>
+      <h2 className="text-xl font-bold mb-4 text-center">Edit User</h2>
+
+      <form onSubmit={submit} className="space-y-4">
         <input
-          placeholder="Name"
+          className="w-full p-2 border rounded"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          required
         />
+
         <input
-          placeholder="Email"
+          className="w-full p-2 border rounded"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          required
         />
+
         <input
-          type="number"
-          placeholder="Age"
+          className="w-full p-2 border rounded"
           value={age}
           onChange={(e) => setAge(e.target.value)}
         />
-        <button type="submit">Update</button>
-        <button type="button" onClick={onClose} style={{ marginLeft: '0.5rem' }}>Cancel</button>
+
+        <button className="w-full p-2 bg-green-600 text-white rounded">Update</button>
       </form>
     </div>
   );
